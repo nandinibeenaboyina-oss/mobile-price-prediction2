@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ algorithm }} Results - Mobile Price Prediction
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="page results-page">
+
+
+    <!-- HEADER -->
+
+    <header class="hero results-hero">
+
+        <div class="hero-icon">
+            📱
+        </div>
+
+        <h1>
+            Mobile Price Prediction
+        </h1>
+
+        <p>
+            Using Data Mining Algorithms
+        </p>
+
+        <div class="algorithm-line">
+
+            {{ algorithm }} Results
+
+        </div>
+
+    </header>
+
+
+    <!-- TOP INFORMATION -->
+
+    <section class="card result-summary">
+
+        <div>
+
+            <span class="small-label">
+                SELECTED ALGORITHM
+            </span>
+
+            <h2>
+                {{ algorithm }}
+            </h2>
+
+        </div>
+
+
+        <div>
+
+            <span class="small-label">
+                DATASET
+            </span>
+
+            <strong>
+                {{ dataset_name }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span class="small-label">
+                CLASS ATTRIBUTE
+            </span>
+
+            <strong>
+                {{ target_column }}
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- METRICS -->
+
+    <section class="metrics-grid">
+
+        <div class="metric-card">
+
+            <span class="metric-icon">
+                🎯
+            </span>
+
+            <span class="metric-label">
+                ACCURACY
+            </span>
+
+            <strong>
+                {{ "%.2f"|format(accuracy) }}%
+            </strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span class="metric-icon">
+                📐
+            </span>
+
+            <span class="metric-label">
+                KAPPA STATISTIC
+            </span>
+
+            <strong>
+                {{ "%.4f"|format(kappa) }}
+            </strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span class="metric-icon">
+                📊
+            </span>
+
+            <span class="metric-label">
+                RECORDS
+            </span>
+
+            <strong>
+                {{ total_rows }}
+            </strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span class="metric-icon">
+                🏷️
+            </span>
+
+            <span class="metric-label">
+                CLASSES
+            </span>
+
+            <strong>
+                {{ class_names|length }}
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- TREE -->
+
+    <section class="card">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <span class="section-number">
+                    01
+                </span>
+
+                <h2>
+                    Decision Tree Visualization
+                </h2>
+
+            </div>
+
+        </div>
+
+        <p class="model-note">
+
+            {{ model_description }}
+
+        </p>
+
+        {% if tree_image %}
+
+        <div class="tree-container">
+
+            <img
+                src="data:image/png;base64,{{ tree_image }}"
+                class="tree-image"
+                alt="Decision Tree"
+            >
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- CONFUSION MATRIX -->
+
+    <section class="card">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <span class="section-number">
+                    02
+                </span>
+
+                <h2>
+                    Confusion Matrix
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="matrix-wrapper">
+
+            <table class="matrix-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Actual \ Predicted
+                        </th>
+
+                        {% for class in class_names %}
+
+                        <th>
+                            {{ class }}
+                        </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in confusion_matrix %}
+
+                    <tr>
+
+                        <th>
+                            {{ class_names[loop.index0] }}
+                        </th>
+
+                        {% for value in row %}
+
+                        <td>
+
+                            {{ value }}
+
+                        </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROC CURVE -->
+
+    <section class="card">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <span class="section-number">
+                    03
+                </span>
+
+                <h2>
+                    ROC Curve
+                </h2>
+
+            </div>
+
+        </div>
+
+        {% if roc_image %}
+
+        <div class="roc-container">
+
+            <img
+                src="data:image/png;base64,{{ roc_image }}"
+                class="roc-image"
+                alt="ROC Curve"
+            >
+
+        </div>
+
+        {% else %}
+
+        <div class="no-output">
+
+            ROC curve could not be generated for this dataset.
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- CLASSIFICATION REPORT -->
+
+    <section class="card">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <span class="section-number">
+                    04
+                </span>
+
+                <h2>
+                    Classification Report
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="report-table-wrapper">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Class
+                        </th>
+
+                        <th>
+                            Precision
+                        </th>
+
+                        <th>
+                            Recall
+                        </th>
+
+                        <th>
+                            F1-Score
+                        </th>
+
+                        <th>
+                            Support
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for class_name in class_names %}
+
+                    <tr>
+
+                        <td>
+                            {{ class_name }}
+                        </td>
+
+                        <td>
+                            {{ "%.3f"|format(report_dict[class_name]["precision"]) }}
+                        </td>
+
+                        <td>
+                            {{ "%.3f"|format(report_dict[class_name]["recall"]) }}
+                        </td>
+
+                        <td>
+                            {{ "%.3f"|format(report_dict[class_name]["f1-score"]) }}
+                        </td>
+
+                        <td>
+                            {{ report_dict[class_name]["support"] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEKA OUTPUT -->
+
+    <section class="card">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <span class="section-number">
+                    05
+                </span>
+
+                <h2>
+                    Complete Weka-Style Output
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <pre class="weka-output">{{ weka_output }}</pre>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="result-actions">
+
+        <a
+            href="{{ url_for('algorithms') }}"
+            class="secondary-btn"
+        >
+
+            ← Select Another Algorithm
+
+        </a>
+
+
+        <a
+            href="{{ url_for('reset') }}"
+            class="primary-btn small-btn"
+        >
+
+            Upload New Dataset
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

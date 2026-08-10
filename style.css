@@ -1,0 +1,852 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+.page {
+    width: 94%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 28px 0 60px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 28px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #243b8f,
+        #2563eb,
+        #0ea5e9
+    );
+
+    box-shadow:
+        0 20px 45px rgba(30, 64, 175, 0.22);
+
+    margin-bottom: 30px;
+}
+
+.hero-icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 38px;
+    letter-spacing: 0.3px;
+}
+
+.hero p {
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.algorithm-line {
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: bold;
+    opacity: 0.95;
+}
+
+.algorithm-line span {
+    margin: 0 8px;
+    opacity: 0.7;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    color: #1e3a8a;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: #e0e7ff;
+    color: #2563eb;
+
+    font-weight: bold;
+
+    margin-right: 12px;
+}
+
+.section-description {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 28px;
+
+    border: 2px dashed #93c5fd;
+    border-radius: 18px;
+
+    background: #f8fbff;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 16px;
+
+    background: #dbeafe;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+}
+
+.upload-box strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.upload-box span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.upload-box input {
+    display: none;
+}
+
+.primary-btn,
+.run-btn,
+.secondary-btn,
+.change-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 14px 22px;
+
+    font-weight: bold;
+    font-size: 15px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.upload-card .primary-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   INFORMATION CARDS
+========================= */
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.info-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    margin: 0 0 8px;
+}
+
+.info-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   ALERT
+========================= */
+
+.alert {
+    padding: 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* =========================
+   DATASET CARD
+========================= */
+
+.dataset-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    background: #dcfce7;
+    color: #16a34a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.dataset-info {
+    flex: 1;
+}
+
+.small-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #64748b;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.dataset-info h2 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 22px;
+}
+
+.dataset-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    color: #475569;
+    font-size: 14px;
+}
+
+.change-btn {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+
+/* =========================
+   ALGORITHM GRID
+========================= */
+
+.algorithm-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.algorithm-option {
+    position: relative;
+
+    border: 2px solid #e2e8f0;
+    border-radius: 17px;
+
+    padding: 20px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    background: white;
+}
+
+.algorithm-option:hover {
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+}
+
+.algorithm-option input {
+    display: none;
+}
+
+.algorithm-option:has(input:checked) {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.12);
+}
+
+.algorithm-content {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.algorithm-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.algorithm-option h3 {
+    margin: 0 0 5px;
+}
+
+.algorithm-option p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.radio-circle {
+    position: absolute;
+
+    right: 12px;
+    top: 12px;
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid #cbd5e1;
+
+    border-radius: 50%;
+}
+
+.algorithm-option:has(input:checked)
+.radio-circle {
+    border: 5px solid #2563eb;
+}
+
+
+.run-btn {
+    width: 100%;
+    margin-top: 25px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #0ea5e9
+    );
+
+    color: white;
+
+    padding: 17px;
+
+    font-size: 16px;
+}
+
+.run-btn:hover {
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.run-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* =========================
+   OUTPUT PREVIEW
+========================= */
+
+.output-preview {
+    background: #172554;
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+.output-preview h2 {
+    margin-top: 0;
+}
+
+.output-list {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+.output-list div {
+    background: rgba(255,255,255,0.08);
+    padding: 14px;
+    border-radius: 10px;
+}
+
+
+/* =========================
+   RESULTS
+========================= */
+
+.result-summary {
+    display: grid;
+
+    grid-template-columns:
+        1.3fr 1fr 1fr;
+
+    gap: 25px;
+
+    align-items: center;
+}
+
+.result-summary h2 {
+    margin: 0;
+    color: #2563eb;
+}
+
+.result-summary strong {
+    display: block;
+    word-break: break-word;
+}
+
+
+/* =========================
+   METRICS
+========================= */
+
+.metrics-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 23px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.metric-icon {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.metric-label {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.metric-card strong {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 28px;
+    color: #2563eb;
+}
+
+
+/* =========================
+   TREE
+========================= */
+
+.section-title-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title-row h2 {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0;
+}
+
+.model-note {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.tree-container {
+    width: 100%;
+
+    min-height: 250px;
+
+    max-height: 520px;
+
+    overflow: auto;
+
+    border-radius: 15px;
+
+    background: #f8fafc;
+
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tree-image {
+    /*
+       IMPORTANT:
+       This makes the displayed tree smaller.
+       The user can still scroll/zoom in the browser.
+    */
+
+    width: auto;
+
+    max-width: 850px;
+
+    max-height: 450px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* =========================
+   ROC
+========================= */
+
+.roc-container {
+    display: flex;
+    justify-content: center;
+
+    padding: 10px;
+}
+
+.roc-image {
+    width: 100%;
+    max-width: 650px;
+
+    border-radius: 15px;
+
+    background: #f8fafc;
+}
+
+
+/* =========================
+   CONFUSION MATRIX
+========================= */
+
+.matrix-wrapper {
+    overflow-x: auto;
+}
+
+.matrix-table {
+    border-collapse: collapse;
+    margin: auto;
+
+    min-width: 400px;
+}
+
+.matrix-table th,
+.matrix-table td {
+    border: 1px solid #cbd5e1;
+
+    padding: 15px 22px;
+
+    text-align: center;
+}
+
+.matrix-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.matrix-table td {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* =========================
+   REPORT
+========================= */
+
+.report-table-wrapper {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 14px;
+
+    text-align: center;
+}
+
+.report-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+
+/* =========================
+   WEKA OUTPUT
+========================= */
+
+.weka-output {
+    background: #0f172a;
+    color: #e2e8f0;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    overflow-x: auto;
+
+    white-space: pre;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    max-height: 650px;
+    overflow-y: auto;
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.secondary-btn {
+    background: white;
+    color: #2563eb;
+
+    border: 2px solid #2563eb;
+}
+
+.secondary-btn:hover {
+    background: #eff6ff;
+}
+
+.small-btn {
+    width: auto;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.error-page {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.error-page h1 {
+    color: #dc2626;
+}
+
+.error-big {
+    font-size: 60px;
+}
+
+.error-message {
+    background: #0f172a;
+    color: white;
+
+    text-align: left;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    margin: 25px 0;
+
+    font-family: Consolas, monospace;
+
+    overflow-x: auto;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .algorithm-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .metrics-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .result-summary {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .page {
+        width: 95%;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .info-grid,
+    .output-list,
+    .algorithm-grid,
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dataset-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .tree-image {
+        max-width: 100%;
+        max-height: 350px;
+    }
+
+}

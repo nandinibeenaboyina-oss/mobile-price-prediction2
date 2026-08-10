@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mobile Price Prediction</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+
+    <header class="hero">
+
+        <div class="hero-icon">
+            📱
+        </div>
+
+        <h1>
+            Mobile Price Prediction
+        </h1>
+
+        <p>
+            Using Data Mining Algorithms
+        </p>
+
+        <div class="algorithm-line">
+
+            J48
+            <span>•</span>
+
+            ID3
+            <span>•</span>
+
+            Random Forest
+            <span>•</span>
+
+            Naive Bayes
+            <span>•</span>
+
+            KNN
+
+        </div>
+
+    </header>
+
+
+    {% if error %}
+
+    <div class="alert error">
+
+        <strong>Error:</strong>
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+    {% if not algorithm_page %}
+
+    <!-- UPLOAD INTERFACE -->
+
+    <section class="card upload-card">
+
+        <div class="section-number">
+            01
+        </div>
+
+        <h2>
+            Upload Your Dataset
+        </h2>
+
+        <p class="section-description">
+
+            Upload your CSV or ARFF dataset once.
+            The same dataset will automatically be
+            used for all five algorithms.
+
+        </p>
+
+        <form
+            action="{{ url_for('upload') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label class="upload-box">
+
+                <div class="upload-icon">
+                    📂
+                </div>
+
+                <div>
+
+                    <strong>
+                        Choose CSV / ARFF Dataset
+                    </strong>
+
+                    <span>
+                        Click here to select your dataset
+                    </span>
+
+                </div>
+
+                <input
+                    type="file"
+                    name="dataset"
+                    accept=".csv,.arff"
+                    required
+                >
+
+            </label>
+
+
+            <button
+                class="primary-btn"
+                type="submit"
+            >
+
+                Upload Dataset
+                <span>→</span>
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+
+    <section class="info-grid">
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                📊
+            </div>
+
+            <h3>
+                Automatic Class
+            </h3>
+
+            <p>
+                The last column of your dataset
+                is automatically treated as the
+                class attribute.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                ⚙️
+            </div>
+
+            <h3>
+                Five Algorithms
+            </h3>
+
+            <p>
+                Compare J48, ID3, Random Forest,
+                Naive Bayes and KNN.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                📈
+            </div>
+
+            <h3>
+                Complete Results
+            </h3>
+
+            <p>
+                Accuracy, Kappa, confusion matrix,
+                ROC curve and Weka-style output.
+            </p>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- DATASET SUCCESS -->
+
+    <section class="card dataset-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <div class="dataset-info">
+
+            <span class="small-label">
+                DATASET UPLOADED
+            </span>
+
+            <h2>
+                {{ uploaded_file }}
+            </h2>
+
+            <div class="dataset-stats">
+
+                <span>
+                    📄 {{ rows }} Records
+                </span>
+
+                <span>
+                    📊 {{ columns }} Attributes
+                </span>
+
+                <span>
+                    🎯 Class: {{ target_column }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <a
+            class="change-btn"
+            href="{{ url_for('reset') }}"
+        >
+            Change Dataset
+        </a>
+
+    </section>
+
+
+    <!-- ALGORITHM SELECTION -->
+
+    <section class="card algorithm-card">
+
+        <div class="section-number">
+            02
+        </div>
+
+        <h2>
+            Select Data Mining Algorithm
+        </h2>
+
+        <p class="section-description">
+
+            Your dataset is already uploaded.
+            Select an algorithm below to generate
+            its complete results.
+
+        </p>
+
+
+        <form
+            action="{{ url_for('run_algorithm') }}"
+            method="POST"
+            id="algorithmForm"
+        >
+
+            <div class="algorithm-grid">
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="J48"
+                        checked
+                    >
+
+                    <div class="algorithm-content">
+
+                        <div class="algorithm-icon">
+                            🌳
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                J48
+                            </h3>
+
+                            <p>
+                                C4.5 Decision Tree
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="radio-circle"></span>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="ID3"
+                    >
+
+                    <div class="algorithm-content">
+
+                        <div class="algorithm-icon">
+                            🌲
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                ID3
+                            </h3>
+
+                            <p>
+                                Information Gain Tree
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="radio-circle"></span>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="Random Forest"
+                    >
+
+                    <div class="algorithm-content">
+
+                        <div class="algorithm-icon">
+                            🌳
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Random Forest
+                            </h3>
+
+                            <p>
+                                Ensemble of Trees
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="radio-circle"></span>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="Naive Bayes"
+                    >
+
+                    <div class="algorithm-content">
+
+                        <div class="algorithm-icon">
+                            🧠
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Naive Bayes
+                            </h3>
+
+                            <p>
+                                Probabilistic Classifier
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="radio-circle"></span>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="KNN"
+                    >
+
+                    <div class="algorithm-content">
+
+                        <div class="algorithm-icon">
+                            🔵
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                KNN
+                            </h3>
+
+                            <p>
+                                K-Nearest Neighbors
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="radio-circle"></span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="run-btn"
+                id="runButton"
+            >
+
+                <span>
+                    RUN SELECTED ALGORITHM
+                </span>
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- OUTPUTS -->
+
+    <section class="output-preview">
+
+        <h2>
+            Results Generated
+        </h2>
+
+        <div class="output-list">
+
+            <div>
+                ✓ Decision Tree Visualization
+            </div>
+
+            <div>
+                ✓ Accuracy
+            </div>
+
+            <div>
+                ✓ Kappa Statistic
+            </div>
+
+            <div>
+                ✓ Confusion Matrix
+            </div>
+
+            <div>
+                ✓ ROC Curve
+            </div>
+
+            <div>
+                ✓ Complete Weka-style Output
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+const form = document.getElementById("algorithmForm");
+
+if (form) {
+
+    form.addEventListener("submit", function() {
+
+        const button =
+            document.getElementById("runButton");
+
+        button.innerHTML =
+            "<span>PROCESSING DATASET...</span><span>⏳</span>";
+
+        button.disabled = true;
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

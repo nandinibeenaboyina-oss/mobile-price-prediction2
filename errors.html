@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Error</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <section class="card error-page">
+
+        <div class="error-big">
+            ⚠️
+        </div>
+
+        <h1>
+            Algorithm Error
+        </h1>
+
+        <div class="error-message">
+
+            {{ error }}
+
+        </div>
+
+        <a
+            href="{{ url_for('algorithms') }}"
+            class="primary-btn"
+        >
+
+            ← Go Back
+
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+
+</html>
